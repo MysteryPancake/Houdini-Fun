@@ -261,18 +261,24 @@ It typically runs 2x-4x faster than plain subdivision, depending on the geometry
   </tr>
 </table>
 
-This VEX assumes the input was subdivided in "OpenSubdiv Bilinear" mode, so its points didn't move and the primuv coordinates match the previous topology.
+The VEX below assumes the first input was subdivided in "OpenSubdiv Bilinear" mode.
 
 ```js
-int patch_id = -1;
-float patch_u, patch_v;
-// Get the subdivision patch of the matching prim of the original geo (found with primuv)
-if (osd_lookuppatch(1, i@__hitprim, v@__hitprimuv.x, v@__hitprimuv.y, patch_id, patch_u, patch_v)) {
-    vector tmpP;
-    // Apply the subdivided coordinates for that patch
-    if (osd_limitsurface(1, "P", patch_id, patch_u, patch_v, tmpP)) {
-        v@P = tmpP;
-    }
+// Get the matching primuv of the unsubdivided geo
+int prim;
+vector uv;
+xyzdist(1, v@P, prim, uv);
+// Get the matching subdivision patch coordinates
+osd_lookuppatch(1, prim, uv.x, uv.y, i@patch_id, f@patch_u, f@patch_v);
+```
+
+After storing the patch coordinates once, you can reuse them every frame.
+
+```js
+// Apply the subdivided patch coordinates stored earlier
+vector tmpP;
+if (osd_limitsurface(1, "P", i@patch_id, f@patch_u, f@patch_v, tmpP)) {
+    v@P = tmpP;
 }
 ```
 
