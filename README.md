@@ -317,6 +317,7 @@ To guess the full skeleton and bone capture weights, try [Labs Dem Bones Skinnin
   <tr>
     <th><a href="./hdas/MysteryPancake.detect_rigid_pieces.1.0.hda">Download the HDA!</a></th>
     <th><a href="./hdas/detect_rigid_pieces.hiplc">Download the HIP file!</a></th>
+	<th><a href="https://mysterypancake.gumroad.com/l/detectrigidpieces">Download on Gumroad!</a></th>
   </tr>
 </table>
 
