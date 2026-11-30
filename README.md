@@ -250,7 +250,9 @@ Subdividing animated geometry tends to be slow, as it recalculates the coordinat
 
 If the topology doesn't change, this isn't needed. You can reuse the previous coordinates with `osd_lookuppatch()`.
 
-This runs 2x-14x faster than plain subdivision, depending on the geometry's complexity.
+It typically runs 2x-4x faster than plain subdivision, depending on the geometry's complexity.
+
+<img src="./images/hdas/fast_animated_subdivide.png" height="400">
 
 <table>
   <tr>
