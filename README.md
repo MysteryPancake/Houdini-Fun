@@ -194,6 +194,7 @@ Note the BlendPose node is slow! A faster version is found on [XAPKOHHEH's page]
   <tr>
     <th><a href="./hdas/MysteryPancake.rbf_deformer.1.0.hda">Download the HDA!</a></th>
     <th><a href="./hdas/rbf_deform.hiplc">Download the HIP file!</a></th>
+	<th><a href="https://mysterypancake.gumroad.com/l/rbfdeformer">Download on Gumroad!</a></th>
   </tr>
 </table>
 
