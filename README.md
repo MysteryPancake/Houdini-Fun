@@ -244,6 +244,36 @@ for (int i = 0; i < n || len(stack) > 0; ++i) {
 }
 ```
 
+## HDA: Fast Animated Subdivide
+
+Subdividing animated geometry tends to be slow, as it recalculates the coordinates every frame.
+
+If the topology doesn't change, this isn't needed. You can reuse the previous coordinates with `osd_lookuppatch()`.
+
+This runs 2x-14x faster than plain subdivision, depending on the geometry's complexity.
+
+<table>
+  <tr>
+    <th><a href="./hdas/MysteryPancake.fast_animated_subdivide.1.0.hda">Download the HDA!</a></th>
+    <th><a href="./hdas/fast_animated_subdivide.hiplc">Download the HIP file!</a></th>
+  </tr>
+</table>
+
+This VEX assumes the input was subdivided in "OpenSubdiv Bilinear" mode, so its points didn't move and the primuv coordinates match the previous topology.
+
+```js
+int patch_id = -1;
+float patch_u, patch_v;
+// Get the subdivision patch of the matching prim of the original geo (found with primuv)
+if (osd_lookuppatch(1, i@__hitprim, v@__hitprimuv.x, v@__hitprimuv.y, patch_id, patch_u, patch_v)) {
+    vector tmpP;
+    // Apply the subdivided coordinates for that patch
+    if (osd_limitsurface(1, "P", patch_id, patch_u, patch_v, tmpP)) {
+        v@P = tmpP;
+    }
+}
+```
+
 ## HDA: Detect Rigid Pieces
 
 When working with Vellum grain or MPM simulations, there's often chunks of points that move in a rigid way.
