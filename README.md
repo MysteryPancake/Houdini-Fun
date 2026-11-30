@@ -258,6 +258,7 @@ It typically runs 2x-4x faster than plain subdivision, depending on the geometry
   <tr>
     <th><a href="./hdas/MysteryPancake.fast_animated_subdivide.1.0.hda">Download the HDA!</a></th>
     <th><a href="./hdas/fast_animated_subdivide.hiplc">Download the HIP file!</a></th>
+	<th><a href="https://mysterypancake.gumroad.com/l/fastanimatedsubdiv">Download on Gumroad!</a></th>
   </tr>
 </table>
 
