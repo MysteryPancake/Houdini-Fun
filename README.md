@@ -2313,7 +2313,7 @@ I used `sin()` and `cos()` for the waves, then Carve to change the length of eac
 
 ## Vexember 2026: Subdivision
 
-This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks swalsch!
+This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks Swalsch!
 
 I used bit shifts to get the division pattern, then quantized based on the bounding box coordinates.
 
