@@ -2311,7 +2311,7 @@ I used `sin()` and `cos()` for the waves, then Carve to change the length of eac
   </tr>
 </table>
 
-## Vexember 2026: Subdivision
+## Vexember 2026: Quantization
 
 This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks Swalsch!
 
@@ -2320,13 +2320,13 @@ I used bit shifts to get the division pattern, then quantized based on the bound
 I originally used `floor(i@ptnum / size)` and `i@ptnum % size`, but using the bounding box lets it generalize to other geometry.
 
 <p align="left">
-	<img src="./images/vexember/vexember_subdiv.webp" width="45%">
-	<img src="./images/vexember/vexember_subdiv2.webp" width="45%">
+	<img src="./images/vexember/vexember_quantize.webp" width="45%">
+	<img src="./images/vexember/vexember_quantize2.webp" width="45%">
 </p>
 
 <table>
   <tr>
-    <th><a href="./hips/vexember/vexember_subdiv.hiplc">Download the HIP file!</a></th>
+    <th><a href="./hips/vexember/vexember_quantize.hiplc">Download the HIP file!</a></th>
   </tr>
 </table>
 
@@ -2363,11 +2363,11 @@ v@Cd = lerp(lerp(rand(c1), rand(c2), fac), rand(cs), fac2);
 
 Here's a simpler version without the special cases and scaling correction.
 
-<img src="./images/vexember/vexember_subdiv3.webp" width="400">
+<img src="./images/vexember/vexember_quantize3.webp" width="400">
 
 <table>
   <tr>
-    <th><a href="./hips/vexember/vexember_subdiv.hiplc">Download the HIP file!</a></th>
+    <th><a href="./hips/vexember/vexember_quantize.hiplc">Download the HIP file!</a></th>
   </tr>
 </table>
 
