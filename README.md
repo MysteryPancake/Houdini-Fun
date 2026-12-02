@@ -2317,7 +2317,7 @@ This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks Swalsch!
 
 I used bit shifts to get the division pattern, then quantized based on the bounding box coordinates.
 
-Originally I used `floor(i@ptnum / size)` and `i@ptnum % size`, but using the bounding box lets it generalize to other types of geometry.
+I originally used `floor(i@ptnum / size)` and `i@ptnum % size`, but using the bounding box lets it generalize to other geometry.
 
 <p align="left">
 	<img src="./images/vexember/vexember_subdiv.webp" width="45%">
@@ -2337,8 +2337,8 @@ float fac = chramp("shape", frac(time));
 int level = int(floor(time));
 
 // Bit shift left to get the sequence 64, 32, 16, 8, 4, 2, 1
-int n1 = shl(1, level - 1);
-int n2 = shl(1, level);
+int n1 = shl(1, level - 1); // pow(2, level - 1)
+int n2 = shl(1, level); // pow(2, level)
 
 // First iteration has a special case for the size
 int m1 = n1 < 2 ? size : n1;
@@ -2359,6 +2359,32 @@ float fac2 = (level - 1 + fac) / (log(size) / log(2));
 
 v@P += lerp(pos1, pos2, fac) * chf("scale");
 v@Cd = lerp(lerp(rand(c1), rand(c2), fac), rand(cs), fac2);
+```
+
+Here's a simpler version without the special cases and scaling correction.
+
+<img src="./images/vexember/vexember_subdiv3.webp" width="400">
+
+<table>
+  <tr>
+    <th><a href="./hips/vexember/vexember_subdiv.hiplc">Download the HIP file!</a></th>
+  </tr>
+</table>
+
+```js
+float time = f@Time + 1;
+int level = floor(time);
+int div1 = shl(1, level - 1); // pow(2, level-1)
+int div2 = shl(1, level); // pow(2, level)
+
+// Quantize @P to two levels to blend between
+vector pos = relbbox(0, v@P) * 0.9999;
+vector id1 = floor(pos * div1) / div1;
+vector id2 = floor(pos * div2) / div2;
+
+float blend = chramp("shape", frac(time) + rand(id2) * .5);
+v@P += lerp(id1, id2, blend);
+v@Cd = lerp(rand(id1), rand(id2), blend);
 ```
 
 ## Spiral animation
