@@ -2311,6 +2311,56 @@ I used `sin()` and `cos()` for the waves, then Carve to change the length of eac
   </tr>
 </table>
 
+## Vexember 2026: Subdivision
+
+This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks swalsch!
+
+I used bit shifts to get the division pattern, then quantized based on the bounding box coordinates.
+
+Originally I used `floor(i@ptnum / size)` and `i@ptnum % size`, but using the bounding box lets it generalize to other types of geometry.
+
+<p align="left">
+	<img src="./images/vexember/vexember_subdiv.webp" width="45%">
+	<img src="./images/vexember/vexember_subdiv2.webp" width="45%">
+</p>
+
+<table>
+  <tr>
+    <th><a href="./hips/vexember/vexember_subdiv.hiplc">Download the HIP file!</a></th>
+  </tr>
+</table>
+
+```js
+int size = 64; // Grid size in 3D, 64x64x64
+float time = f@Time + 1;
+float fac = chramp("shape", frac(time));
+int level = int(floor(time));
+
+// Bit shift left to get the sequence 64, 32, 16, 8, 4, 2, 1
+int n1 = shl(1, level - 1);
+int n2 = shl(1, level);
+
+// First iteration has a special case for the size
+int m1 = n1 < 2 ? size : n1;
+int m2 = n2 < 2 ? size : n2;
+
+// Compute @P on the current and next iteration
+vector idx = rint(relbbox(0, v@P) * (size - 1));
+vector pos1 = fit(floor(idx * m1 / size), 0, m1 - 1, -1, 1);
+vector pos2 = fit(floor(idx * m2 / size), 0, m2 - 1, -1, 1);
+
+// Compute @Cd on the current and next iteration
+vector c1 = floor(idx * n1 * 2 / size);
+vector c2 = floor(idx * n2 * 2 / size);
+
+// Compute @Cd on the 2nd iteration, blended towards across the animation
+vector cs = floor(idx * 2 / size);
+float fac2 = (level - 1 + fac) / (log(size) / log(2));
+
+v@P += lerp(pos1, pos2, fac) * chf("scale");
+v@Cd = lerp(lerp(rand(c1), rand(c2), fac), rand(cs), fac2);
+```
+
 ## Spiral animation
 
 Made for Vexember 2025 on the CGWiki Discord. The core idea was picking the target prim to move towards by offsetting the current prim index with wrapping.
