@@ -2361,7 +2361,7 @@ v@P += lerp(pos1, pos2, fac) * chf("scale");
 v@Cd = lerp(lerp(rand(c1), rand(c2), fac), rand(cs), fac2);
 ```
 
-Here's a simpler version without the special cases and scaling correction.
+I also made an alternate version with cooler animation.
 
 <img src="./images/vexember/vexember_quantize3.webp" width="400">
 
@@ -2373,18 +2373,29 @@ Here's a simpler version without the special cases and scaling correction.
 
 ```js
 float time = f@Time + 1;
+float decimal = frac(time);
 int level = floor(time);
 int div1 = shl(1, level - 1); // pow(2, level-1)
-int div2 = shl(1, level); // pow(2, level)
+int div2 = div1 * 2; // pow(2, level)
 
 // Quantize @P to two levels to blend between
 vector pos = relbbox(0, v@P) * 0.9999;
 vector id1 = floor(pos * div1) / div1;
 vector id2 = floor(pos * div2) / div2;
 
-float blend = chramp("shape", frac(time) + rand(id2) * .5);
-v@P += lerp(id1, id2, blend);
+// Stagger the animation for a more interesting look
+float axis1 = level % 2 ? pos.x : pos.y;
+float axis2 = level % 2 ? pos.y : pos.x;
+float offset = frac(axis2 * div1 * 0.5) > 0.5 ? axis1 : 1 - axis1;
+
+vector c1 = id1 + 0.5 / div1;
+vector c2 = id2 + 0.5 / div2;
+float blend = chramp("shape", decimal + offset * 0.5);
+
+v@P += lerp(c1, c2, blend) - 0.5;
 v@Cd = lerp(rand(id1), rand(id2), blend);
+v@Cd = lerp(v@Cd, rand({0,0,0}), chf("first_blend"));
+v@Cd += exp(-32 * abs(1 - offset - decimal)) * 2;
 ```
 
 ## Spiral animation
