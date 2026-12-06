@@ -2313,7 +2313,7 @@ I used `sin()` and `cos()` for the waves, then Carve to change the length of eac
 
 ## Vexember 2026: Quantization
 
-This was made for day 1 of Vexember 2026 on the CGWiki Discord. Thanks Swalsch!
+This was made for challenge 1 of Vexember 2026 on the CGWiki Discord. Thanks Swalsch!
 
 I used bit shifts to get the division pattern, then quantized based on the bounding box coordinates.
 
@@ -2396,6 +2396,57 @@ v@P += lerp(c1, c2, blend) - 0.5;
 v@Cd = lerp(rand(id1), rand(id2), blend);
 v@Cd = lerp(v@Cd, rand({0,0,0}), chf("first_blend"));
 v@Cd += exp(-32 * abs(1 - offset - decimal)) * 2;
+```
+
+## Vexember 2026: Loop
+
+This was made for challenge 2 of Vexember 2026 on the CGWiki Discord.
+
+It was tricky to get it to loop properly, everything needed to be a multiple of the phase.
+
+I got lazy with the tangent and used forward difference, using 2 samples of the curve position.
+
+<p align="left">
+	<img src="./images/vexember/vexember_loop.webp" width="45%">
+	<img src="./images/vexember/vexember_loop2.webp" width="45%">
+</p>
+
+<table>
+  <tr>
+    <th><a href="./hips/vexember/vexember_quantize.hiplc">Download the HIP file!</a></th>
+  </tr>
+</table>
+
+```js
+vector curve_pos(float phase; float phase2; int pt) {
+    float xz = phase * chi("loops"); // 3 or 5 looks good
+    float scale = cos(phase);
+    
+    vector pos = set(sin(xz), sin(phase * 2 + phase2), cos(xz));
+    pos *= fit11(scale, .1, 1);
+    
+    vector rand = sample_sphere_uniform(rand(pt + 512));
+    rand *= fit11(scale, 0, .35);
+    
+    return pos + rand;
+}
+
+float time = f@Frame / $FEND; // 0-1 across the timeline
+float global_phase = time * 2 * PI; // 0-TAU across the timeline
+float local_phase = global_phase + rand(i@ptnum) * 2 * PI;
+
+// Can't be bothered computing the derivative, use 2 samples instead
+vector pos1 = curve_pos(local_phase, global_phase, i@ptnum);
+vector pos2 = curve_pos(local_phase + 0.0001, global_phase, i@ptnum);
+
+v@P = pos1;
+v@N = normalize(pos2 - pos1);
+v@up = {0, 1, 0};
+f@pscale = fit11(cos(local_phase), .016, .005);
+
+float color_phase = fit11(cos(local_phase), 0, 1);
+color_phase *= rand(i@ptnum + 128) * 1.5;
+v@Cd = vector(chramp("color", color_phase));
 ```
 
 ## Spiral animation
