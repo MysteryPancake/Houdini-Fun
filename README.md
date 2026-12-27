@@ -2668,6 +2668,8 @@ The difference is a Gilbert tesselation is made by extending lines, while a STIT
 
 You can even cut with respect to the internal volume, like a regular voronoi fracture.
 
+The 3D version below was based on a technique shared by Jake Rice.
+
 <img src="./images/stit_cube.webp" width="400">
 
 <table>
